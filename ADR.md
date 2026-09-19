@@ -91,9 +91,14 @@ arquitectónica. Los cinco evaluables son AD-002 a AD-006.
 | [AD-004](ADR-004-Datos-personales) | Seguridad por capas, admisión firmada e identidad aislada | Transversal | ✅ Aceptado el 16 sep 2026 |
 | [AD-005](ADR-005-Estilo-de-arquitectura) | Arquitectura híbrida Event-Driven con Space-Based bajo demanda | Estructura | ✅ Aceptado el 16 sep 2026 |
 | [AD-006](ADR-006-Escalado-por-ventana) | Activación bajo demanda de la sala Space-Based y escalado elástico | Despliegue | ✅ Aceptado el 16 sep 2026 |
+| [AD-007](ADR-007-Stack-de-implementacion) | Stack de implementación: TypeScript sobre Node.js | Implementación | 🟣 Propuesto el 19 sep 2026. No cuenta entre las cinco arquitectónicas |
 
 [AD-001](ADR-001-Idea-de-negocio) permanece **Aceptada** como antecedente: explica por qué el
 equipo eligió una boletería de alta demanda, no cómo se estructura el software.
+[AD-007](ADR-007-Stack-de-implementacion) registra la decisión de lenguaje y herramientas que
+el [plan de pruebas](Entrega-2-Plan-de-pruebas#automatización) dejó pendiente para
+la Entrega 3; no compite con las cinco decisiones arquitectónicas y espera ratificación del
+equipo.
 
 ## Cómo se complementan sin duplicarse
 

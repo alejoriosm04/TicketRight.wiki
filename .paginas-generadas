@@ -10,6 +10,7 @@ ADR-003-Consistencia-por-tipo-de-inventario.md
 ADR-004-Datos-personales.md
 ADR-005-Estilo-de-arquitectura.md
 ADR-006-Escalado-por-ventana.md
+ADR-007-Stack-de-implementacion.md
 ADR.md
 Curso-Clase-01-02-Fundamentos.md
 Curso-Clase-03-04-Explicacion-entrega-2.md
