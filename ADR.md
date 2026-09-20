@@ -92,6 +92,7 @@ arquitectónica. Los cinco evaluables son AD-002 a AD-006.
 | [AD-005](ADR-005-Estilo-de-arquitectura) | Arquitectura híbrida Event-Driven con Space-Based bajo demanda | Estructura | ✅ Aceptado el 16 sep 2026 |
 | [AD-006](ADR-006-Escalado-por-ventana) | Activación bajo demanda de la sala Space-Based y escalado elástico | Despliegue | ✅ Aceptado el 16 sep 2026 |
 | [AD-007](ADR-007-Stack-de-implementacion) | Stack de implementación: TypeScript sobre Node.js | Implementación | ✅ Aceptado el 20 sep 2026. No cuenta entre las cinco arquitectónicas |
+| [AD-008](ADR-008-Boleta-en-derecho-de-asistencia) | Boleta en Derecho de asistencia y emisión por puerto | Estructura entre contextos | ✅ Aceptado el 20 sep 2026. No cuenta entre las cinco arquitectónicas |
 
 [AD-001](ADR-001-Idea-de-negocio) permanece **Aceptada** como antecedente: explica por qué el
 equipo eligió una boletería de alta demanda, no cómo se estructura el software.

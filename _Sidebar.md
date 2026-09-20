@@ -52,6 +52,7 @@
 - [AD-005 Estilo de arquitectura](ADR-005-Estilo-de-arquitectura)
 - [AD-006 Escalado por ventana](ADR-006-Escalado-por-ventana)
 - [AD-007 Stack de implementación](ADR-007-Stack-de-implementacion)
+- [AD-008 Boleta y emisión por puerto](ADR-008-Boleta-en-derecho-de-asistencia)
 - [Antecedentes (ADP)](ADP)
 - [ADP-001 Arquitectura compuesta](ADP-001-Arquitectura-compuesta)
 - [ADP-002 Protección en el borde](ADP-002-Proteccion-en-el-borde)
