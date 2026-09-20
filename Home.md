@@ -13,7 +13,7 @@ defensa** (26 de septiembre).
 | [Estado del repositorio](Estado) | En qué va la Entrega 3 y qué falta |
 | [Proyecto](Proyecto) | El arco de las tres entregas |
 | [Entrega 2](Entrega-2) | Los once diseños que la implementación convierte en código |
-| [ADR](ADR) | Las cinco decisiones con las que se defiende la entrega |
+| [ADR](ADR) | Las decisiones con las que se defiende la entrega |
 | [Curso](Curso) | El material del curso que sostiene cada argumento |
 
 ## Secciones
@@ -30,5 +30,5 @@ defensa** (26 de septiembre).
 
 ---
 
-> Espejo de `docs/` generado el 2026-09-19 con `python3 herramientas/publica-wiki.py`.
+> Espejo de `docs/` generado el 2026-09-20 con `python3 tools/publish-wiki.py`.
 > **No edites esta wiki a mano**: los cambios se hacen en el repositorio y se republican.
