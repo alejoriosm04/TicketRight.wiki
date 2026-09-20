@@ -42,6 +42,8 @@
 
 **Entrega 3 · Implementación**
 - [Implementación, sustentación y defensa](Entrega-3)
+- [Rúbrica del entregable](Entrega-3-Rubrica)
+- [Patrones utilizados](Entrega-3-Patrones)
 
 **Decisiones · ADR**
 - [Índice y formato](ADR)
@@ -65,5 +67,6 @@
 - [Clases 1 y 2 — Fundamentos](Curso-Clase-01-02-Fundamentos)
 - [Clases 3 y 4 — Patrones y estilos](Curso-Clase-03-04-Patrones-y-estilos)
 - [Clases 3 y 4 — Explicación del entregable 2](Curso-Clase-03-04-Explicacion-entrega-2)
+- [Clases 5 y 6 — Evolutivas, patrones y DDD](Curso-Clase-05-06-Evolutivas-patrones-DDD)
 - [Fundamentos de arquitectura](Curso-Fundamentos-de-arquitectura)
 - [Mensajería pub/sub](Curso-Mensajeria-pubsub)
