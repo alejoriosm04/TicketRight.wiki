@@ -46,7 +46,7 @@ caso de uso principal, y encima de eso pruebas, carga, observabilidad y fallos.
 
 | # | Criterio | Insumo ya escrito | Qué falta |
 |---|---|---|---|
-| 1 | Aplicación funcionando (40%) | [AD-007](ADR-007-Stack-de-implementacion): TypeScript/Node · [arquitectura hexagonal](Entrega-2-Diagrama-de-clases) · [caso de uso](Entrega-2-Diagrama-de-secuencia) | 🟡 Dominio y SAGA implementados con los dobles; `PENDIENTE: adaptadores reales (HTTP, PostgreSQL, outbox, pasarela), ambiente de demo y video` |
+| 1 | Aplicación funcionando (40%) | [AD-007](ADR-007-Stack-de-implementacion): TypeScript/Node · [arquitectura hexagonal](Entrega-2-Diagrama-de-clases) · [caso de uso](Entrega-2-Diagrama-de-secuencia) | 🟡 API Fastify + PostgreSQL + outbox + pasarela simulada en `apps/ventas`; compra completa, webhook repetido y rechazo verificados en local. `PENDIENTE: clúster k3d/minikube, más rutas y video demo` |
 | 2 | Pruebas y coherencia | [Plan de pruebas](Entrega-2-Plan-de-pruebas): 21 casos UT sobre las reglas R1–R14 | ✅ Los 21 casos están escritos y en verde (38 pruebas; cobertura 78,25% sentencias). `PENDIENTE: reporte por commit y corrida en CI` |
 | 3 | Observabilidad (20%) | [Observabilidad](Entrega-2-Observabilidad): las 6 métricas de la entrega, tableros y alertas | Instrumentar y demostrar con datos reales |
 | 4 | Simulación de fallos (30%) | [Inyección de fallos](Entrega-2-Inyeccion-de-fallos): IF-01, IF-02, IF-03 e IF-05 elegidos | Ejecutar los 4 escenarios y escribir la bitácora |
@@ -97,6 +97,12 @@ rúbrica del Entregable 3 quedó en
 [`docs/proyecto/03-implementacion/rubrica.md`](Entrega-3-Rubrica),
 con el plan por criterios en el README de la entrega y el catálogo de patrones en
 [`patrones.md`](Entrega-3-Patrones).
+
+**Incremento 1 de la aplicación (20 de septiembre):** `apps/ventas` compone Fastify +
+PostgreSQL con los repositorios, el outbox transaccional y la pasarela simulada; el guion
+`npm run e2e -w @ticketright/ventas` ejecuta la compra completa contra la base real, y los
+perfiles `repetida` (idempotencia) y `rechaza` (compensación) quedaron verificados. El puerto
+local de PostgreSQL es **5433** para no chocar con otros proyectos del equipo.
 
 ## Tablero
 
