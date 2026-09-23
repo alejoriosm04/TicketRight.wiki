@@ -48,6 +48,7 @@
 - [Coherencia diseño–código](Entrega-3-Coherencia)
 - [Bitácora de fallos](Entrega-3-Bitacora-de-fallos)
 - [Pruebas de carga](Entrega-3-Pruebas-de-carga)
+- [Guía de Codespaces](Entrega-3-Guia-de-Codespaces)
 
 **Decisiones · ADR**
 - [Índice y formato](ADR)
