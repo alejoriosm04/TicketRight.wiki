@@ -44,6 +44,10 @@
 - [Implementación, sustentación y defensa](Entrega-3)
 - [Rúbrica del entregable](Entrega-3-Rubrica)
 - [Patrones utilizados](Entrega-3-Patrones)
+- [Fidelidad a los ADR](Entrega-3-Fidelidad-arquitectonica)
+- [Coherencia diseño–código](Entrega-3-Coherencia)
+- [Bitácora de fallos](Entrega-3-Bitacora-de-fallos)
+- [Pruebas de carga](Entrega-3-Pruebas-de-carga)
 
 **Decisiones · ADR**
 - [Índice y formato](ADR)

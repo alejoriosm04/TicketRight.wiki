@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | 1 | **Aplicación funcionando** | 40% | Operativa, desplegada y con evidencias (video/demo, accesos) | 🟡 Dominio y SAGA en verde; faltan adaptadores reales y despliegue |
 | 2 | **Observabilidad** | 20% | 3 métricas de negocio y 3 técnicas reales, con tableros y alertas | 🟡 Diseño completo; falta instrumentar y recolectar |
-| 3 | **Simulación de fallos** | 30% | 4 escenarios de tipos diferentes, analizados y documentados | 🟢 Los 4 ejecutados y aprobados; bitácora en [`bitacora-de-fallos.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md) |
+| 3 | **Simulación de fallos** | 30% | 4 escenarios de tipos diferentes, analizados y documentados | 🟢 Los 4 ejecutados y aprobados; bitácora en [`bitacora-de-fallos.md`](Entrega-3-Bitacora-de-fallos) |
 | 4 | **Patrones utilizados** | 10% | Identificados, justificados y relacionados con atributos | ✅ [`patrones.md`](Entrega-3-Patrones) mapea patrón → código → atributo |
 | 5 | **Autoevaluación** | +10% | Reflexión crítica con logros, dificultades y evolución | ⚪ Por escribir al cierre |
 | 6 | **Coherencia** | hasta -10% | Consistencia con ADR, supuestos, alcance y entregables del 2 | 🟢 Los 21 casos ejecutados y los diagramas reconciliados; mantener al día |
@@ -45,7 +45,7 @@ sobre el clúster local o su equivalente).`
 - **k6** para las corridas de la [volumetría](Entrega-2-Volumetria). Se propuso
   `ramping-vus`; al implementarlo se usó `constant-arrival-rate`, porque la carga del diseño
   es de llegadas (30.000 fans en 60 s) y no de usuarios que esperan su turno para pedir. El
-  arnés, los resultados y el porqué están en [`pruebas-de-carga.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/pruebas-de-carga.md).
+  arnés, los resultados y el porqué están en [`pruebas-de-carga.md`](Entrega-3-Pruebas-de-carga).
 - **Tailscale** (plan gratuito para ambientes compartidos) para dar acceso al ambiente local
   al equipo o al profesor y sostener las evidencias de «accesos» de la rúbrica, si no hay
   despliegue público.
@@ -93,7 +93,7 @@ IF-04 (pérdida de la proyección de Redis) queda como respaldo o quinto experim
 **Hecho:** los cuatro se ejecutaron sobre el ambiente local con el arnés de
 [`chaos/`](https://github.com/alejoriosm04/TicketRight/tree/main/chaos) (mecanismos equivalentes a Chaos Mesh en `docker compose`) y
 quedaron **aprobados**, midiendo con la observabilidad instrumentada. La
-[bitácora de fallos](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md) recoge cada uno con el
+[bitácora de fallos](Entrega-3-Bitacora-de-fallos) recoge cada uno con el
 [ciclo de experimento](Entrega-2-Inyeccion-de-fallos#ciclo-de-un-experimento):
 estado estable, perturbación, resultado, evidencia y aprendizaje. IF-03 encontró y corrigió
 una debilidad real de resiliencia. `PENDIENTE: capturas del tablero durante cada fallo para el video.`
@@ -115,12 +115,12 @@ asumió de forma deliberada y cuál es el plan para pagarla (insumo: diapositiva
 ## 6. Coherencia — hasta -10%
 
 La trazabilidad decisión → implementación → evidencia está en
-[`fidelidad-arquitectonica.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/fidelidad-arquitectonica.md), con el mapeo AWS → equivalente
+[`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica), con el mapeo AWS → equivalente
 local y lo que quedó fuera de alcance.
 
 Checklist antes de entregar:
 
-- [x] Cada decisión visible en la demo se rastrea hasta un ADR y un atributo de calidad ([`fidelidad-arquitectonica.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/fidelidad-arquitectonica.md))
+- [x] Cada decisión visible en la demo se rastrea hasta un ADR y un atributo de calidad ([`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica))
 - [ ] Los 21 casos del plan de pruebas corren en CI y el reporte de cobertura está anexo
 - [ ] Los diagramas y el modelo viven en las versiones regeneradas ([AD-008](ADR-008-Boleta-en-derecho-de-asistencia))
 - [ ] La observabilidad ejecutada corresponde a las métricas diseñadas

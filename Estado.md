@@ -26,10 +26,10 @@ La rúbrica completa llegó con las clases 5 y 6
 |---|---|---|---|
 | 1 | Aplicación funcionando | **40%** | 🟢 App Fastify + PostgreSQL + Redis (fila) + Kafka (bus) + seguridad de borde, corriendo en Codespaces; despliegue k8s/KEDA en `deploy/`. Falta video |
 | 2 | Observabilidad | **20%** | 🟢 Plataforma implementada (OTel + Alloy + Prometheus + Tempo + Loki + Grafana); las 14 métricas del diseño instrumentadas, tablero y 4 alertas |
-| 3 | Simulación y análisis de fallos | **30%** | 🟢 Los 4 escenarios (IF-01, IF-02, IF-03, IF-05) ejecutados y aprobados; bitácora en [`bitacora-de-fallos.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md). IF-03 halló y corrigió una debilidad real |
+| 3 | Simulación y análisis de fallos | **30%** | 🟢 Los 4 escenarios (IF-01, IF-02, IF-03, IF-05) ejecutados y aprobados; bitácora en [`bitacora-de-fallos.md`](Entrega-3-Bitacora-de-fallos). IF-03 halló y corrigió una debilidad real |
 | 4 | Patrones utilizados | **10%** | ✅ Catálogo en [`patrones.md`](Entrega-3-Patrones), con Outbox/CQRS/Space-Based/KEDA/seguridad implementados |
 | 5 | Autoevaluación | **+10%** | ⚪ Por escribir al cierre |
-| 6 | Coherencia | **-10%** | 🟢 **22 sep: se halló y corrigió sobreventa por falta de transacciones** ([§7 de la auditoría](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/coherencia-implementacion.md#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)). Mapeo ADR→implementación en [`fidelidad-arquitectonica.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/fidelidad-arquitectonica.md); 21 casos, cobertura en CI y diagramas al día. Auditoría de coherencia 22 sep: ver [`coherencia-implementacion.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/coherencia-implementacion.md) |
+| 6 | Coherencia | **-10%** | 🟢 **22 sep: se halló y corrigió sobreventa por falta de transacciones** ([§7 de la auditoría](Entrega-3-Coherencia#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)). Mapeo ADR→implementación en [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica); 21 casos, cobertura en CI y diagramas al día. Auditoría de coherencia 22 sep: ver [`coherencia-implementacion.md`](Entrega-3-Coherencia) |
 
 La **defensa** se apoya en los ADR: para cada decisión visible en la demo hay que responder
 qué atributo de calidad la justifica y qué se sacrificó a cambio
@@ -49,8 +49,8 @@ caso de uso principal, y encima de eso pruebas, carga, observabilidad y fallos.
 | 1 | Aplicación funcionando (40%) | [AD-007](ADR-007-Stack-de-implementacion): TypeScript/Node · [arquitectura hexagonal](Entrega-2-Diagrama-de-clases) · [caso de uso](Entrega-2-Diagrama-de-secuencia) | 🟢 API Fastify + PostgreSQL + outbox + pasarela simulada + sala de espera en `apps/ventas`; compra completa, webhook repetido y rechazo verificados en local. `PENDIENTE: clúster k3d/minikube y video demo` |
 | 2 | Pruebas y coherencia | [Plan de pruebas](Entrega-2-Plan-de-pruebas): 21 casos UT sobre las reglas R1–R14 | ✅ Los 21 casos escritos y en verde (38 pruebas; cobertura ~77,7% sentencias), más 5 pruebas de integración contra PostgreSQL real (concurrencia sobre el aforo, webhooks simultáneos y turno de un solo uso), que el CI corre con PostgreSQL de servicio. El CI corre `test:coverage` y **anexa el reporte como artefacto** ([`verificacion.yml`](https://github.com/alejoriosm04/TicketRight/blob/main/.github/workflows/verificacion.yml)) |
 | 3 | Observabilidad (20%) | [Observabilidad](Entrega-2-Observabilidad): métricas, tableros y alertas | 🟢 Implementada: plataforma completa (OTel + Alloy + Prometheus + Tempo + Loki + Grafana), las 14 métricas del diseño instrumentadas + complementos de ticketera, tablero de 5 secciones y 4 alertas. Ver [`observability/README.md`](https://github.com/alejoriosm04/TicketRight/blob/main/observability/README.md). `PENDIENTE: capturas y video` |
-| 4 | Simulación de fallos (30%) | [Inyección de fallos](Entrega-2-Inyeccion-de-fallos): IF-01, IF-02, IF-03 e IF-05 elegidos | 🟢 Los 4 ejecutados y aprobados con el arnés de `chaos/`, y **repetidos el 22 sep** con la métrica de sobreventa real y webhooks simultáneos; bitácora en [`bitacora-de-fallos.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md). `PENDIENTE: capturas del tablero durante cada fallo para el video` |
-| 5 | Carga | [Volumetría](Entrega-2-Volumetria): nominal, pico, estrés y resistencia; 30.000 usuarios en 60 s contra 5.000 boletas | 🟢 Arnés k6 en [`load/`](https://github.com/alejoriosm04/TicketRight/tree/main/load) y primera campaña local (22 sep): los 4 escenarios con umbrales cumplidos y **0 sobreventa**, a escala 0,05. Ver [`pruebas-de-carga.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/pruebas-de-carga.md). `PENDIENTE: campaña en Codespaces con Redis y Kafka, estrés ×2 y capturas` |
+| 4 | Simulación de fallos (30%) | [Inyección de fallos](Entrega-2-Inyeccion-de-fallos): IF-01, IF-02, IF-03 e IF-05 elegidos | 🟢 Los 4 ejecutados y aprobados con el arnés de `chaos/`, y **repetidos el 22 sep** con la métrica de sobreventa real y webhooks simultáneos; bitácora en [`bitacora-de-fallos.md`](Entrega-3-Bitacora-de-fallos). `PENDIENTE: capturas del tablero durante cada fallo para el video` |
+| 5 | Carga | [Volumetría](Entrega-2-Volumetria): nominal, pico, estrés y resistencia; 30.000 usuarios en 60 s contra 5.000 boletas | 🟢 Arnés k6 en [`load/`](https://github.com/alejoriosm04/TicketRight/tree/main/load) y primera campaña local (22 sep): los 4 escenarios con umbrales cumplidos y **0 sobreventa**, a escala 0,05. Ver [`pruebas-de-carga.md`](Entrega-3-Pruebas-de-carga). `PENDIENTE: campaña en Codespaces con Redis y Kafka, estrés ×2 y capturas` |
 | 6 | Patrones (10%) | [Patrones utilizados](Entrega-3-Patrones) | Revisar contra la demo y añadir capturas |
 | 7 | Prototipo / plataforma web | [Prototipo](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/02-modelamiento/prototipo/index.html): 16 pantallas, tres roles | 🟢 Además del prototipo estático hay una **plataforma web funcional** en `/app` conectada a las APIs (catálogo, fila, reserva, pago, boleta, promotor, operación) |
 | 8 | Defensa y autoevaluación | [Los ADR](ADR) · [tipos de deuda técnica](Curso-Clase-05-06-Evolutivas-patrones-DDD) | Repasar trazabilidad atributo → decisión → sacrificio; escribir la autoevaluación |
@@ -76,7 +76,7 @@ de **cuentas de fan** (homólogo de Cognito, AD-004) con registro/ingreso, PII c
 internas; el catálogo se resembró con ocho eventos de entretenimiento en recintos con
 distribución de localidades propia (estadio, arena, coliseo, teatro, festival), en admisión
 general. El detalle está en
-[`fidelidad-arquitectonica.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/fidelidad-arquitectonica.md).
+[`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica).
 
 El **19 de septiembre de 2026** la documentación del repositorio `aas` se importó a
 [`docs/`](Curso) y se publicó como
@@ -132,7 +132,7 @@ experimentos del catálogo (IF-01 pasarela repetida, IF-02 reinicio del coordina
 PostgreSQL no disponible, IF-05 saturación de CPU) con un arnés en [`chaos/`](https://github.com/alejoriosm04/TicketRight/tree/main/chaos) y
 mecanismos equivalentes a Chaos Mesh sobre `docker compose`, midiendo con la observabilidad ya
 montada. Los cuatro quedaron **aprobados**; la bitácora está en
-[`bitacora-de-fallos.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md). IF-03 reveló
+[`bitacora-de-fallos.md`](Entrega-3-Bitacora-de-fallos). IF-03 reveló
 una debilidad real —el servicio se colgaba y podía caerse ante una base congelada— que se
 corrigió con timeouts acotados en el pool (`query_timeout`), un relay de outbox tolerante a
 fallos y una red de seguridad `unhandledRejection`, y se verificó repitiendo el experimento.
@@ -149,7 +149,7 @@ despliegue de fidelidad vive en [`deploy/`](https://github.com/alejoriosm04/Tick
 lag de Kafka) y un devcontainer para **GitHub Codespaces**, donde el arranque completo quedó
 verificado (Redis, Kafka, observabilidad, recorrido con JWT firmado y tráfico visible en
 Grafana). El mapeo completo ADR→implementación y lo que quedó fuera de alcance está en
-[`fidelidad-arquitectonica.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/fidelidad-arquitectonica.md).
+[`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica).
 El piloto se corre en Codespaces porque las máquinas locales del equipo no tienen RAM
 suficiente para todo el stack.
 
@@ -166,8 +166,8 @@ métrica de sobreventa calculada desde las tablas. Lo verifican cinco pruebas de
 contra PostgreSQL en el CI. Con el arnés de `chaos/` al día se **repitieron los cuatro
 experimentos**, todos aprobados; IF-05 no corría desde que llegó el borde de seguridad.
 Detalle y evidencia en el
-[§7 de la auditoría de coherencia](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/coherencia-implementacion.md#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)
-y en la [segunda campaña de la bitácora](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/bitacora-de-fallos.md#segunda-campaña--22-de-septiembre).
+[§7 de la auditoría de coherencia](Entrega-3-Coherencia#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)
+y en la [segunda campaña de la bitácora](Entrega-3-Bitacora-de-fallos#segunda-campaña--22-de-septiembre).
 
 **Incremento 7 — pruebas de carga (22 de septiembre):** arnés k6 en [`load/`](https://github.com/alejoriosm04/TicketRight/tree/main/load) para
 los cuatro escenarios de la volumetría. Cada fan virtual recorre la venta real (fila, JWT,
@@ -176,7 +176,7 @@ terminar se verifica en PostgreSQL que no hubo sobreventa ni turnos reutilizados
 campaña local cumplió todos los umbrales. En pico y estrés la fila admite 14,5 fans/s
 mientras llegan 25–37, y la reserva se mantiene en P95 ~35 ms. El primer síntoma de
 degradación es la consulta de posición de la fila en memoria (P99 1,02 s a ×1,5). Detalle en
-[`pruebas-de-carga.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/pruebas-de-carga.md).
+[`pruebas-de-carga.md`](Entrega-3-Pruebas-de-carga).
 
 ## Tablero
 
