@@ -1,105 +1,123 @@
 # Autoevaluación — Entrega 3 (criterio 5, valor adicional +10 %)
 
-> Reflexión del equipo sobre el proyecto integrador completo, del caso de negocio a la
-> implementación. Responde a lo que pide la [rúbrica](Entrega-3-Rubrica#5-autoevaluación-valor-adicional--10):
-> logros, dificultades, mejoras y propuestas de evolución.
+> Reflexión crítica del equipo sobre el resultado de la implementación, coherente con la
+> evidencia del repositorio. Sigue lo que pide la [rúbrica](Entrega-3-Rubrica#5-autoevaluación-valor-adicional--10):
+> logros, dificultades, mejoras y propuestas de evolución. Escrita al cierre de la entrega,
+> con la evidencia en la mano; no repite lo obvio ni infla resultados.
 
-## La idea
+## 1. Qué nos propusimos y qué entregamos
 
-El 7 de septiembre elegimos una boletería para eventos de alta demanda
-([AD-001](ADR-001-Idea-de-negocio)) porque tenía un problema de arquitectura
-imposible de esquivar: que el dinero cobrado y el derecho a entrar coincidan cuando miles
-compran a la vez sobre un aforo fijo. Fue una buena elección: cada decisión posterior se
-pudo justificar volviendo a esa frase.
+La Entrega 3 no rediseña: **implementa** lo que ya definió el modelamiento (Entrega 2) y lo
+**demuestra funcionando, observado y bajo fallo**. Contra esa vara, esto es lo que quedó:
 
-## Caso de negocio
+- Una **aplicación funcional** de venta de boletas de alta demanda, con el recorrido completo
+  admisión → reserva → pago → emisión operando de punta a punta contra PostgreSQL, Redis y
+  Kafka reales, más una **plataforma web** (`/app`) que hace visible ese recorrido como un
+  producto de ticketera.
+- La **SAGA orquestada** del [diagrama de secuencia](Entrega-2-Diagrama-de-secuencia)
+  con sus cinco pasos, incluidos los caminos de error (reserva vencida, pasarela lenta/repetida,
+  webhook duplicado, emisión que no cierra → discrepancia).
+- Las **14 reglas de negocio (R1–R14)** implementadas en el dominio y cubiertas por los
+  **21 casos de prueba** del [plan de pruebas](Entrega-2-Plan-de-pruebas), en verde.
+- **Observabilidad** con OpenTelemetry + Prometheus + Tempo + Loki + Grafana, el catálogo de
+  métricas del diseño (incluidas las 3 de negocio y 3 técnicas de la rúbrica) y **15 alertas**
+  ligadas a atributos de calidad.
+- **Cuatro experimentos de inyección de fallos** ejecutados y aprobados, de tipos distintos,
+  con [bitácora](Entrega-3-Bitacora-de-fallos).
 
-Lo mejor que nos dejó fue una disciplina: marcar cada cifra como verificada o supuesta y
-preferir un `PENDIENTE` a un número inventado. También nos dejó los
-[doce atributos de calidad](Entrega-1-Atributos-de-calidad) con umbral, que
-terminaron sosteniendo los ADR, las pruebas de carga y las alertas.
+## 2. Logros de los que respondemos con evidencia
 
-Nos equivocamos al cambiar el nombre a TicketRight a última hora: el `.docx` entregado quedó
-citando el Canvas con el nombre viejo, y el cambio nunca se registró como decisión. Y los
-doce umbrales, aunque los usamos todo el proyecto, nunca los ratificamos formalmente como
-equipo.
+- **El dominio es fiel al modelo.** Las 12 raíces de agregado del
+  [modelo de dominio](Entrega-2-Modelo-de-dominio) tienen código; las reglas viven
+  como métodos de los agregados, no dispersas. La frontera de `Boleta` (AD-008) se respeta:
+  `sales` nunca importa `entitlements`, la emisión cruza por el puerto `EmisorDeBoletas`.
+- **La inyección de fallos cumplió su propósito real.** IF-03 (PostgreSQL congelado)
+  **encontró una debilidad de verdad**: sin timeout de cliente el servicio se colgaba y un
+  rechazo del relay de outbox podía tumbar el proceso. Se corrigió (timeouts acotados,
+  relay tolerante, red de seguridad `unhandledRejection`) y se **reverificó**. Ese ciclo
+  —romper, aprender, corregir, volver a probar— es exactamente lo que evalúa el criterio 3.
+- **Encontramos y corregimos una sobreventa.** Al enviar cinco webhooks **a la vez**, un pago
+  de una boleta llegó a emitir siete: faltaba una unidad de trabajo transaccional. Se
+  introdujo el puerto `UnidadDeTrabajo` y la métrica de sobreventa se pasó a calcular desde las
+  tablas (antes valía 0 pasara lo que pasara). Es la evidencia más honesta de que las pruebas y
+  el caos sirvieron para algo, no para adornar.
+- **Trazabilidad decisión → código → atributo.** Cada patrón y cada homólogo local de AWS está
+  mapeado a su ADR y a su atributo de calidad en [`patrones.md`](Entrega-3-Patrones) y
+  [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica).
 
-## Modelamiento
+## 3. Dificultades y cómo las enfrentamos
 
-Los cinco ADR que aceptamos el 16 de septiembre no se movieron durante la implementación;
-eso habla bien de cómo se tomaron. Revisar el modelo de dominio y el diagrama de clases
-varias veces pareció excesivo en su momento, pero permitió que el código se pareciera al
-modelo sin reinterpretarlo.
+- **La máquina local no soportó el stack.** Docker/WSL colapsaba con Kafka + observabilidad.
+  Lo resolvimos moviendo el trabajo a **GitHub Codespaces** con un devcontainer; el costo fue
+  que parte de la campaña de fallos corrió sin Grafana y con la fila en memoria.
+- **El borde de seguridad rompió una prueba silenciosamente.** Al añadir el rate-limiting, el
+  experimento IF-05 pasó a dar 0/8 incluso en la línea base porque un solo fan era tratado como
+  bot. Lo detectamos al repetir la campaña y lo corregimos usando ocho fans distintos. Lección:
+  un cambio transversal puede invalidar pruebas que nadie volvió a correr.
+- **Fidelidad vs. alcance de un piloto.** Reproducir AWS (Multi-AZ, API Gateway, Cognito, KMS,
+  EKS) era inviable en el tiempo y la máquina disponibles. Optamos por **homólogos locales
+  equivalentes** (JWT firmado, AES-256-GCM, Kafka, Redis, minikube/KEDA) y lo documentamos en
+  vez de simularlo a medias.
+- **Coherencia entre lo escrito y lo hecho.** El `ESTADO.md` llegó a decir «sin empezar el
+  código» cuando ya había cinco incrementos. Hicimos una auditoría de coherencia
+  ([`coherencia-implementacion.md`](Entrega-3-Coherencia)) y sincronizamos la
+  documentación con el estado real.
 
-Lo difícil fue diseñar pruebas, volumetría, observabilidad y fallos sin poder ejecutar nada.
-El diseño anticipó los riesgos correctos, pero anticipar no es verificar. Además gastamos
-demasiado tiempo en la composición de los diagramas y cerramos con cabos sueltos: el
-prototipo desplegado desactualizado y la plantilla de ADR en Excel con otra numeración.
+## 4. Deuda técnica deliberada (lo que decidimos NO hacer)
 
-## Implementación
+La asumimos a conciencia; no es descuido:
 
-Hoy la venta funciona de punta a punta (admisión, reserva, pago y emisión) contra
-PostgreSQL, Redis y Kafka reales, con una plataforma web en `/app`, los veintiún casos del
-plan de pruebas en verde, quince alertas ligadas a atributos y cuatro experimentos de fallos
-en la [bitácora](Entrega-3-Bitacora-de-fallos). Las doce raíces del modelo tienen código.
+- **Contexto «Oferta de eventos» acotado.** Implementamos los agregados `Evento`, `Recinto`,
+  `Promotor` (con `Convenio`, `ReglasVenta`, `ReglasReventa`, `Cancelacion`, la regla R1 del
+  recinto y la copia de la comisión de reventa del convenio al publicar) para no dejar raíces
+  del modelo sin código, pero la **gestión** del catálogo (alta por promotor, edición) no está
+  en la demo: el catálogo se consume como lectura CQRS. `Localidad`/`Aforo`/`Silla` viven en el
+  contexto de venta por AD-003 (autoridad transaccional del aforo), no en catálogo; queda
+  justificado en [`coherencia-implementacion.md`](Entrega-3-Coherencia). El valor de la
+  entrega está en el camino de venta.
+- **Circuit breaker completo.** Hay reintentos acotados, timeouts y compensación; falta el
+  disyuntor con estados abierto/semiabierto. Suficiente para la demo, deuda para producción.
+- **Infraestructura de producción.** Multi-AZ, RDS Proxy, sharding de Redis, OpenSearch,
+  Argo CD/Terraform y KEDA en clúster son diseño, no despliegue del piloto.
+- **IF-04 (pérdida de la proyección de Redis)** quedó como quinto experimento de respaldo; la
+  rúbrica pide cuatro de tipos distintos y esos están ejecutados.
+- **Concurrencia real de aforo.** La invariante R1/R2 bajo concurrencia se prueba con un test
+  de integración contra PostgreSQL (`skipIf` sin base); en local sin DB no corre, en Codespaces
+  sí.
 
-Dos momentos definieron la entrega. En IF-03 congelamos PostgreSQL y el servicio se colgó en
-vez de rechazar ordenadamente; lo corregimos y repetimos el experimento. Ahí dejamos de ver
-el caos como un requisito y empezamos a verlo como una herramienta. El segundo fue más
-incómodo: cinco webhooks simultáneos del mismo pago emitieron siete boletas, porque la
-aplicación no abría transacciones y la métrica de sobreventa valía cero pasara lo que pasara.
-Nos da algo de vergüenza que fallara justo el problema que elegimos resolver, pero lo
-encontramos nosotros, lo corregimos y hoy lo cubren pruebas de integración en el CI
-([§7 de la auditoría](Entrega-3-Coherencia#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)).
+## 5. Aprendizajes
 
-También nos costó que nuestras máquinas no aguantaran el stack, lo que nos llevó a
-Codespaces, y que el rate-limiting invalidara en silencio IF-05 hasta que repetimos la
-campaña. Donde reproducir AWS no era viable usamos homólogos locales y lo dijimos
-explícitamente en [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica).
+- **Una arquitectura hexagonal se paga sola bajo caos.** Poder reiniciar el proceso (IF-02) sin
+  perder estado, o rechazar de forma acotada con la base caída (IF-03), fue posible porque el
+  estado de negocio vive en PostgreSQL y el dominio no conoce infraestructura.
+- **Idempotencia y transacciones no son opcionales en venta de alta demanda.** Las dos fallas
+  más serias (webhook repetido y sobreventa) fueron de concurrencia; el diseño ya las
+  anticipaba, pero solo el código bajo carga las hizo visibles.
+- **La observabilidad tiene que probar cosas ciertas.** Una métrica de sobreventa que siempre
+  vale 0 es peor que no tenerla: da falsa confianza. Aprendimos a validar que la métrica
+  reacciona antes de confiar en su alerta.
+- **La documentación desincronizada cuesta puntos y confianza.** Mantener `ESTADO.md` fiel al
+  repositorio es parte del trabajo, no un extra.
 
-## Lo que dejamos por fuera, a conciencia
+## 6. Propuestas concretas de evolución
 
-- La gestión del catálogo por el promotor: Oferta de eventos tiene su dominio, pero en la
-  demo solo se lee.
-- El circuit breaker completo: hay reintentos, timeouts y compensación, no el disyuntor.
-- La infraestructura de producción (Multi-AZ, Terraform, KEDA en clúster real): es diseño,
-  no despliegue.
-- IF-04, que quedó de respaldo porque los cuatro experimentos pedidos ya están.
+1. **Cerrar el circuit breaker** alrededor de la pasarela (umbral de apertura + medio-abierto)
+   y exponer su estado como métrica.
+2. **Completar «Oferta de eventos»**: alta de eventos por promotor con su convenio, para que el
+   catálogo deje de ser solo lectura.
+3. **Ejecutar IF-04** (pérdida de la proyección de Redis) y **capturar Grafana** durante los
+   cuatro fallos para el video.
+4. **Corridas de volumetría con k6** (nominal, pico, estrés, resistencia) contra los umbrales de
+   la [volumetría](Entrega-2-Volumetria), hoy pendientes.
+5. **Desplegar en un clúster real** (minikube/k3d con KEDA) para demostrar el autoescalado por
+   lag, no solo declararlo.
+6. **Rotación de llaves y pruebas de seguridad automatizadas**, la deuda que el propio AD-004
+   reconoce.
 
-## Cómo trabajamos
+## 7. Autonota honesta
 
-Tomar el Markdown como fuente de verdad y generar desde ahí el Word, el Excel y la wiki nos
-ahorró mucho trabajo. Lo que no previmos es que, con tres personas y varios agentes de IA en
-el mismo repositorio, mantener el estado escrito fiel a la realidad sería un trabajo en sí
-mismo. Se nos desalineó dos veces (el Word de la Entrega 1 y `ESTADO.md` en la Entrega 3), y
-las dos veces lo corregimos a mano.
-
-## Lo que aprendimos
-
-- El caso de negocio no es un documento aparte: los atributos de la primera semana
-  justificaron las decisiones de la segunda y midieron el código de la tercera.
-- La arquitectura hexagonal se pagó bajo fallo: pudimos reiniciar o perder la base sin
-  perder estado porque el dominio no sabe nada de infraestructura.
-- Un diseño que anticipa un riesgo no lo resuelve; hay que probarlo como ocurre en la
-  realidad, todo a la vez.
-- Una métrica que nunca se mueve es peor que no medir, porque tranquiliza.
-
-## Qué haríamos después
-
-1. Ratificar los doce umbrales y validar los supuestos pendientes del caso de negocio.
-2. Cerrar el circuit breaker de la pasarela y exponer su estado como métrica.
-3. Completar Oferta de eventos para que el promotor cree sus eventos.
-4. Llevar la [carga](Entrega-3-Pruebas-de-carga), que ya pasó en local a escala 0,05 sin
-   sobreventa, a Codespaces con más escala y resistencia larga, hasta encontrar dónde se
-   rompe.
-5. Desplegar en minikube o k3d para mostrar KEDA escalando de verdad.
-6. Rotación de llaves y pruebas de seguridad automatizadas, la deuda que reconoce
-   [AD-004](ADR-004-Datos-personales).
-
-## Nuestra nota, con franqueza
-
-El proyecto es coherente de punta a punta: la idea, los atributos, los ADR y el código
-hablan del mismo problema. Lo que funciona está probado y lo que falta está dicho. Nuestras
-debilidades están en los bordes: umbrales sin ratificar, entregables que se desalinearon y,
-hoy, las evidencias visuales de la demo. Con una semana más no reescribiríamos el dominio;
-la usaríamos para llevar el sistema al clúster y a la carga hasta que se rompa.
+Lo que funciona, funciona de verdad y está probado; lo que falta, está **dicho**. El mayor
+riesgo de la entrega no es el código —el recorrido crítico y sus reglas están sólidos— sino las
+**evidencias visuales** (video y capturas de Grafana/fallos), que dependen de correr el stack
+completo en Codespaces. Si tuviéramos una semana más, la gastaríamos en el despliegue en
+clúster y en la volumetría, no en reescribir dominio.
