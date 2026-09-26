@@ -30,5 +30,5 @@ defensa** (26 de septiembre).
 
 ---
 
-> Espejo de `docs/` generado el 2026-09-22 con `python3 tools/publish-wiki.py`.
+> Espejo de `docs/` generado el 2026-09-25 con `python3 tools/publish-wiki.py`.
 > **No edites esta wiki a mano**: los cambios se hacen en el repositorio y se republican.
