@@ -24,7 +24,8 @@
 venta completa (fila, reserva, pago y emisión) contra PostgreSQL, **Redis** (fila Space-Based)
 y **Kafka** (bus de eventos), con el borde de seguridad de AD-004; la plataforma web en `/app`
 conectada a las APIs; el despliegue en **minikube con KEDA** dentro de GitHub Codespaces
-([`deploy/`](https://github.com/alejoriosm04/TicketRight/blob/main/deploy/README.md)), y el **video demo**, que vive fuera del repositorio.
+([`deploy/`](https://github.com/alejoriosm04/TicketRight/blob/main/deploy/README.md)), y el **video** de la campaña de fallos y carga, publicado en la
+[presentación de la simulación y análisis de fallos](https://statuesque-valkyrie-5daa13.netlify.app).
 El mapeo AWS → equivalente local está en [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica).
 
 **Incremento 1 entregado (20 de septiembre de 2026):** la composición vive en
@@ -107,7 +108,8 @@ las evidencias del video.
 lo justifica y el atributo de calidad que sostiene. Incluye los patrones de la clase 5-6 que
 sí aplican: idempotencia, *back pressure* y *circuit breaker*.
 
-`PENDIENTE: revisarlo contra la demo final y añadir las capturas de código.`
+El catálogo se contrastó con el código en la revisión final de coherencia: cada patrón enlaza
+al archivo que lo implementa.
 
 ## 5. Autoevaluación — +10%
 
@@ -119,7 +121,10 @@ la [clase 5-6](Curso-Clase-05-06-Evolutivas-patrones-DDD) sobre documentación y
 
 La trazabilidad decisión → implementación → evidencia está en
 [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica), con el mapeo AWS → equivalente
-local y lo que quedó fuera de alcance.
+local y lo que quedó fuera de alcance. El diagrama de lo que corre en el piloto, con cada
+componente enlazado a su código y verificado por Archify, está en
+[`arquitectura-implementada.md`](Entrega-3-Arquitectura-implementada): se muestra al lado de los
+diagramas de la Entrega 2.
 
 Checklist antes de entregar:
 
@@ -137,7 +142,7 @@ Cómo sacarlas paso a paso en Codespaces: [`guia-codespaces.md`](Entrega-3-Guia-
 
 | Evidencia | Criterio | Herramienta o formato | Estado |
 |---|---|---|---|
-| Video demo de la aplicación | 1 | Compra completa + fallos en vivo | ✅ Listo, fuera del repo |
+| Video de la campaña | 1 · 3 | Los cuatro fallos y las cuatro cargas contra la aplicación real | ✅ En la [presentación](https://statuesque-valkyrie-5daa13.netlify.app#video) |
 | Ejemplos de uso y accesos | 1 | Video + README de arranque en Codespaces | ✅ |
 | Tablero de observabilidad | 2 | Grafana + capturas + video | ✅ |
 | Alerta disparada y traza completa | 2 | Captura y `correlation_id` de prueba | ✅ |
@@ -146,7 +151,7 @@ Cómo sacarlas paso a paso en Codespaces: [`guia-codespaces.md`](Entrega-3-Guia-
 | Catálogo de patrones con evidencia | 4 | [`patrones.md`](Entrega-3-Patrones) + código | 🟢 Falta revisarlo contra la demo final |
 | Autoevaluación | +10 | [`autoevaluacion.md`](Entrega-3-Autoevaluacion) | ✅ |
 | Reporte de pruebas y cobertura | 6 | Artefacto del CI (`npm run test:coverage`) | ✅ |
-| Presentación de la sustentación | Defensa | Diapositivas | ✅ Lista, fuera del repo |
+| Presentación de la sustentación | Defensa | Página web | ✅ [statuesque-valkyrie-5daa13.netlify.app](https://statuesque-valkyrie-5daa13.netlify.app) |
 
 ## Plan de trabajo hasta el 26 de septiembre
 
@@ -163,8 +168,8 @@ Cumplido. Se conserva como registro del plan original.
 
 ## Preguntas para el profesor
 
-- `PENDIENTE: la diapositiva 46 trae una nota manuscrita «¿Máximo?». ¿La nota del entregable
-  tiene tope?`
+- La diapositiva 46 trae una nota manuscrita «¿Máximo?» junto al título de la rúbrica, sin
+  más contexto.
 - ~~Formato y duración del video demo~~ y ~~si basta un ambiente local con la demo en video~~:
   sin respuesta del profesor; se resolvió entregando el video y el arranque en Codespaces.
 

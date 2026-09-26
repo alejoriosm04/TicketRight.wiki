@@ -49,6 +49,7 @@
 - [Bitácora de fallos](Entrega-3-Bitacora-de-fallos)
 - [Pruebas de carga](Entrega-3-Pruebas-de-carga)
 - [Guía de Codespaces](Entrega-3-Guia-de-Codespaces)
+- [Arquitectura implementada](Entrega-3-Arquitectura-implementada)
 - [Autoevaluación](Entrega-3-Autoevaluacion)
 
 **Decisiones · ADR**
