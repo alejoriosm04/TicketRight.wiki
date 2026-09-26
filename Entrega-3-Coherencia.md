@@ -123,7 +123,7 @@ Ninguna cambia el comportamiento verificado por las pruebas; se registran por ho
 | 2 · Observabilidad (20 %) | 🟢 | 3+3 métricas instrumentadas, tablero y **15 alertas** ligadas a atributos; **pendiente** capturas/video |
 | 3 · Fallos (30 %) | 🟢 | IF-01/02/03/05 aprobados; **pendiente** capturas del tablero por fallo |
 | 4 · Patrones (10 %) | 🟢 | [`patrones.md`](Entrega-3-Patrones); **pendiente** capturas de código |
-| 5 · Autoevaluación (+10 %) | 🟢 | Escrita en [`autoevaluacion.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/autoevaluacion.md) |
+| 5 · Autoevaluación (+10 %) | 🟢 | Escrita en [`autoevaluacion.md`](Entrega-3-Autoevaluacion) |
 | 6 · Coherencia (−10 %) | 🟢 | Este documento + `fidelidad-arquitectonica.md`; cobertura en CI; 12/12 raíces con código |
 
 ## 6. Acciones tomadas en esta auditoría
@@ -153,7 +153,7 @@ Ninguna cambia el comportamiento verificado por las pruebas; se registran por ho
   de pagos, costo por boleta), cada una con su atributo y severidad. La única del diseño no
   implementada es «réplicas de Kubernetes por debajo de lo esperado», propia de la topología de
   producción (el piloto corre single-node).
-- **Autoevaluación escrita** en [`autoevaluacion.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/autoevaluacion.md).
+- **Autoevaluación escrita** en [`autoevaluacion.md`](Entrega-3-Autoevaluacion).
 - **Refinamiento de `event-catalog` tras auditoría** (segunda revisión): (a) la comisión de
   reventa por defecto ahora se copia del convenio **al publicar** el evento
   (`Evento.publicar(comisionPorDefecto)` + `ReglasReventa.tieneComisionPropia`), como pide el

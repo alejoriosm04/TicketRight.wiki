@@ -28,7 +28,7 @@ La rúbrica completa llegó con las clases 5 y 6
 | 2 | Observabilidad | **20%** | 🟢 Plataforma implementada (OTel + Alloy + Prometheus + Tempo + Loki + Grafana); las 14 métricas del diseño instrumentadas, tablero y **15 alertas** ligadas a atributos |
 | 3 | Simulación y análisis de fallos | **30%** | 🟢 Los 4 escenarios (IF-01, IF-02, IF-03, IF-05) ejecutados y aprobados; bitácora en [`bitacora-de-fallos.md`](Entrega-3-Bitacora-de-fallos). IF-03 halló y corrigió una debilidad real |
 | 4 | Patrones utilizados | **10%** | ✅ Catálogo en [`patrones.md`](Entrega-3-Patrones), con Outbox/CQRS/Space-Based/KEDA/seguridad implementados |
-| 5 | Autoevaluación | **+10%** | 🟢 Escrita en [`autoevaluacion.md`](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/autoevaluacion.md) |
+| 5 | Autoevaluación | **+10%** | 🟢 Escrita en [`autoevaluacion.md`](Entrega-3-Autoevaluacion) |
 | 6 | Coherencia | **-10%** | 🟢 **22 sep: se halló y corrigió sobreventa por falta de transacciones** ([§7 de la auditoría](Entrega-3-Coherencia#7-hallazgo-posterior-sobreventa-por-falta-de-transacciones)). Mapeo ADR→implementación en [`fidelidad-arquitectonica.md`](Entrega-3-Fidelidad-arquitectonica); 21 casos, cobertura en CI y diagramas al día. Auditoría de coherencia 22 sep: ver [`coherencia-implementacion.md`](Entrega-3-Coherencia) |
 
 La **defensa** se apoya en los ADR: para cada decisión visible en la demo hay que responder
@@ -53,7 +53,7 @@ caso de uso principal, y encima de eso pruebas, carga, observabilidad y fallos.
 | 5 | Carga | [Volumetría](Entrega-2-Volumetria): nominal, pico, estrés y resistencia; 30.000 usuarios en 60 s contra 5.000 boletas | 🟢 Arnés k6 en [`load/`](https://github.com/alejoriosm04/TicketRight/tree/main/load) y primera campaña local (22 sep): los 4 escenarios con umbrales cumplidos y **0 sobreventa**, a escala 0,05. Ver [`pruebas-de-carga.md`](Entrega-3-Pruebas-de-carga). `PENDIENTE: campaña en Codespaces con Redis y Kafka, estrés ×2 y capturas` |
 | 6 | Patrones (10%) | [Patrones utilizados](Entrega-3-Patrones) | Revisar contra la demo y añadir capturas |
 | 7 | Prototipo / plataforma web | [Prototipo](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/02-modelamiento/prototipo/index.html): 16 pantallas, tres roles | 🟢 Además del prototipo estático hay una **plataforma web funcional** en `/app` conectada a las APIs (catálogo, fila, reserva, pago, boleta, promotor, operación) |
-| 8 | Defensa y autoevaluación | [Los ADR](ADR) · [tipos de deuda técnica](Curso-Clase-05-06-Evolutivas-patrones-DDD) | Repasar trazabilidad atributo → decisión → sacrificio. ✅ [Autoevaluación](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/autoevaluacion.md) escrita y reescrita en prosa (25 sep) |
+| 8 | Defensa y autoevaluación | [Los ADR](ADR) · [tipos de deuda técnica](Curso-Clase-05-06-Evolutivas-patrones-DDD) | Repasar trazabilidad atributo → decisión → sacrificio. ✅ [Autoevaluación](Entrega-3-Autoevaluacion) escrita y reescrita en prosa (25 sep) |
 
 ## Pendientes y preguntas abiertas
 
@@ -102,7 +102,7 @@ contexto **Oferta de eventos** en `@ticketright/event-catalog` (`Evento`, `Recin
 `Promotor` con `Convenio`, `ReglasVenta`, `ReglasReventa`, `Cancelacion` y la regla R1 del
 aforo del recinto), con pruebas; así **las 12 raíces del modelo tienen código**. Se ampliaron
 las alertas de `4` a `15` (negocio y técnicas, cada una con su atributo) y se escribió la
-[autoevaluación](https://github.com/alejoriosm04/TicketRight/blob/main/docs/proyecto/03-implementacion/autoevaluacion.md). El detalle de la
+[autoevaluación](Entrega-3-Autoevaluacion). El detalle de la
 auditoría diseño↔código está en
 [`coherencia-implementacion.md`](Entrega-3-Coherencia).
 
